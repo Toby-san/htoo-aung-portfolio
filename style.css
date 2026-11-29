@@ -79,7 +79,7 @@ body {
     height: 100%;
     text-decoration: none;
     color: var(--text-color);
-} 
+}
 
 @media screen and (max-width: 990px) {
     .nav-btn {
@@ -399,66 +399,66 @@ header {
 
 .skill-card-content h3 .fa-mobile-screen {
     color: green;
-    font-size: 50px;
+    font-size: 40px;
     margin-right: 20px;
 }
 
 .skill-card-content h3 .fa-html5 {
     color: orange;
-    font-size: 50px;
+    font-size: 40px;
     margin-right: 20px;
 }
 
 
 .skill-card-content h3 .fa-css3-alt {
     color: #1572B6;
-    font-size: 50px;
+    font-size: 40px;
     margin-right: 20px;
 }
 
 .skill-card-content h3 .fa-js {
-    font-size: 50px;
+    font-size: 40px;
     margin-right: 20px;
     color: yellow;
 }
 
 .skill-card-content h3 .fa-bootstrap {
-    font-size: 50px;
+    font-size: 40px;
     margin-right: 20px;
     color: #7952B3;
 }
 
 .skill-card-content h3 .fa-python {
-    font-size: 50px;
+    font-size: 40px;
     margin-right: 20px;
     color: gold;
 }
 
 .skill-card-content h3 .fa-github {
-    font-size: 50px;
+    font-size: 40px;
     margin-right: 20px;
 }
 
 .skill-card-content h3 .fa-house-signal {
-    font-size: 50px;
+    font-size: 40px;
     margin-right: 20px;
     color: lightblue;
 }
 
 .skill-card-content h3 .fa-figma {
-    font-size: 50px;
+    font-size: 40px;
     margin-right: 20px;
     color: rgb(0, 0, 0);
 }
 
 .skill-card-content h3 .fa-brain {
-    font-size: 50px;
+    font-size: 40px;
     margin-right: 20px;
     color: red;
 }
 
 .skill-card-content h3 .fa-book-open-reader {
-    font-size: 50px;
+    font-size: 40px;
     margin-right: 20px;
     color: cyan;
 }
@@ -564,6 +564,13 @@ header {
 
 .skill-card-content-container:hover {
     scale: calc(1.03);
+}
+
+@media screen and (max-width: 990px) {
+    .skill-card-content h3 {
+        font-size: 15px;
+    }
+
 }
 
 
@@ -672,7 +679,6 @@ header {
 }
 
 .project-card-content {
-    width: 100%;
     padding: 20px;
     background-color: #18181a81;
     border-radius: 20px;
@@ -698,7 +704,7 @@ header {
 
 .project-image-container img {
     width: 100%;
-    height: fit-content;
+    height: 100%;
     border-radius: 10px;
 }
 
@@ -747,6 +753,13 @@ header {
     height: 100%;
     display: block;
     padding: 7px 5px;
+}
+
+@media screen and (max-width: 578px) {
+    .project-image-container {
+        width: 100%;
+        max-height: 250px;
+    }
 }
 
 
@@ -900,7 +913,6 @@ header {
 
 .name-container {
     display: flex;
-
 }
 
 .name-container input {
@@ -1015,7 +1027,10 @@ header {
     filter: blur(0.5);
 }
 
-#country_code{
+
+
+
+#country_code {
     padding: 10px;
     background-color: transparent;
     color: var(--muted-color);
@@ -1035,11 +1050,11 @@ form input,
 form select,
 form textarea,
 .form-control {
-    background-color: #181818 ;
-    color: var(--text-color) ;
-    caret-color: var(--text-color) ;
+    background-color: #181818;
+    color: var(--text-color);
+    caret-color: var(--text-color);
     /* Makes blinking cursor "|" white */
-    border: 1px solid #6b7280 ;
+    border: 1px solid #6b7280;
     border-radius: 10px;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -1047,18 +1062,18 @@ form textarea,
 form input::placeholder,
 form textarea::placeholder,
 .form-control::placeholder {
-    color: #777777 ;
+    color: #777777;
 }
 
 form input:focus,
 form select:focus,
 form textarea:focus,
 .form-control:focus {
-    background-color: #181818 ;
-    color: #ffffff ;
-    border-color: #38bdf8 ;
-    outline: none ;
-    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25) ;
+    background-color: #181818;
+    color: #ffffff;
+    border-color: #38bdf8;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
 }
 
 textarea {
@@ -1072,8 +1087,10 @@ textarea {
 
 input[type="file"]::file-selector-button,
 input[type="file"]::-webkit-file-upload-button {
-    background-color: #27272a !important; /* Change to #ffffff if you want a white button */
-    color: #ffffff !important;            /* Button text color ("Choose File") */
+    background-color: #27272a !important;
+    /* Change to #ffffff if you want a white button */
+    color: #ffffff !important;
+    /* Button text color ("Choose File") */
     border: 1px solid #6b7280 !important;
     border-radius: 8px !important;
     padding: 8px 16px !important;
@@ -1110,14 +1127,65 @@ form button[type="submit"]:hover {
 }
 
 
-@media screen and (max-width: 990px) {
+@media screen and (max-width: 768px) {
     .contact-me-container {
         padding: 0px;
     }
 
     .contact-me {
+        padding: 5px;
+    }
+
+    .contact-me-content-container {
+        padding: 15px;
+    }
+
+    .contact-information {
+        background-color: var(--card-bg-color);
+        border-radius: 20px;
+        padding: 20px;
+        border: 1px solid var(--muted-color);
+    }
+
+    .social-icon-link a {
+        margin: 0px 15px;
+        font-size: 20px;
+    }
+
+    .emails-icon i,
+    .location-icon i,
+    .career-icon i {
+        padding: 7px;
+        margin-right: 10px;
+        width: 40px;
+    }
+
+    .name-container {
+        flex-direction: column;
+    }
+
+    .name-container input {
         padding: 10px;
     }
+
+    .fullname-container {
+        width: 100%;
+    }
+
+    .companyname-container {
+        width: 100%;
+    }
+
+    .phonenumber_container {
+        flex-direction: column;
+    }
+
+    #country_code {
+        max-width: 120px;
+        margin-bottom: 10px;
+    }
+
+
 
 }
 
@@ -1127,7 +1195,7 @@ form button[type="submit"]:hover {
 /* Footer Start */
 
 footer {
-    padding:20px 50px;
+    padding: 20px 50px;
     background-color: hsl(224, 19%, 11%);
 }
 
@@ -1161,7 +1229,7 @@ footer {
     font-weight: 600;
 }
 
-.footer_link_icon a{
+.footer_link_icon a {
     color: white;
     margin: 10px;
     font-size: 20px;
@@ -1181,5 +1249,11 @@ footer {
         font-size: smaller;
     }
 
+    .footer_link_icon a {
+        margin: 5px;
+        font-size: 15px;
+    }
+
 }
+
 /* Footer End */
