@@ -24,13 +24,24 @@
         href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Syne:wght@700;800&display=swap"
         rel="stylesheet">
 
+    <!-- Google Fonts CDN -->
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Fira+Code:wght@400;500&family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;700&display=swap"
+        rel="stylesheet">
+
     <!-- Link CSS -->
     <link rel="stylesheet" href="./style.css">
 
 </head>
 
 <body id="hero-section">
-
+    <canvas id="paint-canvas" class="paint-cursor-canvas"></canvas>
+    <div id="spotlight-overlay" class="ambient-spotlight"></div>
+    <div id="spotlight-dot" class="ambient-spotlight-dot"></div>
+    <div id="spotlight-ring" class="ambient-spotlight-ring"></div>
     <!-- NAV Start -->
     <nav class="navbar navbar-expand-lg px-0 px-md-0 px-lg-5 sticky-top" data-bs-theme="dark">
         <div class="container">
@@ -85,11 +96,10 @@
         <div class="header-container">
             <div class="header-left-section">
                 <h2 class="header-text">Hey, I'm</h2>
-                <h1 class="header-text">
-                    <span>Htoo</span>
-                    <span>Aung</span>
-                    <span>Hlaing</span>
-                    <span>Win</span>
+                <h1 class="hero-name">
+                    <span>HTOO</span>
+                    <br>
+                    <span>AUNG</span>
                 </h1>
                 <p class="muted muted-text text-center text-lg-start">Frontend Developer | Digital Technology Innovation
                     Student | Future
@@ -103,7 +113,8 @@
                     innovative digital solutions that deliver meaningful value to users and organizations.
                 </p>
                 <div class="header-button-container w-100 text-center text-lg-start">
-                    <button class="header-button1 m-auto me-0 me-lg-3 mb-3">Chat With AI</button>
+                    <button class="header-button1 m-auto me-0 me-lg-3 mb-3"><a href="#contact-me">Contact
+                            Me</a></button>
                     <button class="header-button2 m-auto">
                         <a href="assets/HTOO AUNG HLAING WIN (1).pdf" download="htooaung_Cv_pdf">
                             Download CV <i class="fa-solid fa-download ms-2"></i>
@@ -134,7 +145,7 @@
                         and creative problem-solving.
                     </h4>
                     <p class="mt-3">
-                        I am Htoo Aung Hlaing Win, a second-year Digital Technology Innovation student at Kasem Bundit
+                        I am Htoo Aung Hlaing Win, a final-year Digital Technology Innovation student at Kasem Bundit
                         University. I am passionate about web development and enjoy creating modern, responsive, and
                         user-friendly websites. With experience in HTML, CSS, JavaScript, Bootstrap, and Python, I
                         continuously expand my knowledge in React, IoT, and Artificial Intelligence to develop
@@ -639,6 +650,22 @@
         </div>
     </section>
 
+    <!-- Certificate Lightbox Modal -->
+    <div class="modal fade" id="certificateModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content bg-dark text-white border-secondary">
+                <div class="modal-header border-secondary">
+                    <h5 class="modal-title" id="certificateModalTitle">Certificate Preview</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center p-2">
+                    <img src="" id="certificateModalImg" alt="Full Size Certificate" class="img-fluid rounded">
+                </div>
+            </div>
+        </div>
+    </div>
+
 
     <!-- Certificate Section End -->
 
@@ -720,11 +747,13 @@
                                     <input type="text" id="username" name="username"
                                         placeholder="Please Enter Your Full Name" required> <br>
                                 </div>
+                                <!-- Fix the Company Name input attributes -->
                                 <div class="companyname-container">
                                     <label for="company-name">Company Name(Opt)</label>
-                                    <input type="text" id="username" name="username"
+                                    <input type="text" id="company-name" name="company_name"
                                         placeholder="Enter Your Company Name">
                                 </div>
+
                             </div>
 
                             <label for="email">Email</label>
@@ -754,13 +783,16 @@
                                 </button>
                             </div>
 
-
+                            <!-- Add this status container -->
+                            <div id="formStatus" class="mt-3 p-3 rounded d-none" role="alert"></div>
+                        </form>
                         </form>
                     </div>
                 </div>
             </div>
         </div>
     </section>
+
 
     <!-- Contact Me End -->
 

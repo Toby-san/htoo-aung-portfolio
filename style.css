@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:wght@500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Sekuya&family=Space+Grotesk:wght@300..700&display=swap');
 
 :root {
     --primary-bg-color: #000000;
@@ -14,6 +15,8 @@
     --font-mono: 'Fira Code', monospace;
 }
 
+
+
 body {
     width: 100%;
     height: auto;
@@ -21,6 +24,70 @@ body {
     background-color: var(--primary-bg-color);
     scroll-behavior: smooth;
 }
+
+.paint-cursor-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+/* Optional: Hide the default system arrow on desktop */
+@media (pointer: fine) {
+
+    body,
+    a,
+    button {
+        cursor: none;
+    }
+}
+
+/* Soft ambient radial light */
+.ambient-spotlight {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 40;
+    background: radial-gradient(circle 200px at 50% 50%,
+            rgba(99, 102, 241, 0.18),
+            transparent 80%);
+}
+
+/* Precision center dot */
+.ambient-spotlight-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 8px;
+    height: 8px;
+    background-color: #ffffff;
+    border-radius: 9999px;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+}
+
+/* Smooth trailing outer ring */
+.ambient-spotlight-ring {
+    position: fixed;
+    opacity: 0.5;
+    top: 0;
+    left: 0;
+    width: 24px;
+    height: 24px;
+    border: 1.5px solid rgba(99, 102, 241, 0.7);
+    border-radius: 9999px;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width 0.2s ease, height 0.2s ease, background-color 0.2s ease;
+}
+
+/* Optional subtle background grid that lights up under the spotlight */
+
+
 
 /* NAV Start */
 
@@ -140,52 +207,45 @@ header {
     font-family: var(--font-body);
 }
 
-.header-left-section h1 {
-    color: var(--text-color);
-    font-size: 80px;
-    font-weight: 700;
-    margin-bottom: 10px;
-    font-family: var(--font-heading);
+.hero-name {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-size: 120px;
+    font-weight: 900;
+    letter-spacing: 20px;
 }
 
-
-.header-left-section h1 span {
-    opacity: 0;
+.hero-name span {
     display: inline-block;
-    animation: showLetter 7s forwards infinite;
-    transform-origin: left center;
+
+    /* background: linear-gradient(90deg, #F8FAFC 0%, #F8FAFC 35%, #38BDF8 45%, #2563EB 50%, #A855F7 55%, #F8FAFC 65%, #F8FAFC 100%); */
+    background: linear-gradient(90deg, #F8FAFC 0%, #F8FAFC 35%, #4ADE80 45%, #16A34A 50%, #22D3EE 55%, #F8FAFC 65%, #F8FAFC 100%);
+    background-size: 300% 100%;
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    animation: colorRunway 10s linear infinite;
 }
 
-.header-left-section h1 span:nth-child(1) {
-    animation-delay: 1s;
-}
-
-.header-left-section h1 span:nth-child(2) {
-    animation-delay: 1.2s;
-}
-
-.header-left-section h1 span:nth-child(3) {
-    animation-delay: 1.3s;
-}
-
-.header-left-section h1 span:nth-child(4) {
-    animation-delay: 1.4s;
-}
-
-
-@keyframes showLetter {
+@keyframes colorRunway {
     from {
-        opacity: 0;
-        scale: 0.5;
-        transform: translateX(0px);
+        background-position: 100% 50%;
     }
 
     to {
-        opacity: 1;
-        scale: 1;
-        transform: translateX(0px);
+        background-position: 0% 50%;
     }
 }
+
+.hero-name span:nth-of-type(1) {
+    animation-delay: 0s;
+}
+
+.hero-name span:nth-of-type(2) {
+    animation-delay: 5s;
+}
+
 
 
 .header-left-section .muted-text {
@@ -242,6 +302,11 @@ header {
     overflow: hidden;
     background-color: var(--button-hover-color);
     border: 1px solid white;
+}
+
+.header-button1 a {
+    color: white;
+    text-decoration: none;
 }
 
 .header-button1::before {
@@ -323,8 +388,60 @@ header {
         margin-left: 0px;
     }
 
-    .header-left-section h1 span {
-        transform-origin: center;
+    .hero-name {
+        text-align: center;
+        font-size: 80px;
+    }
+
+}
+
+@media screen and (max-width: 990px) {
+    /* Reduce header's horizontal padding */
+    header.container {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+    }
+
+    /* Hero name */
+    .hero-name {
+        font-size: clamp(48px, 14vw, 70px);
+        letter-spacing: 6px;
+        text-align: center;
+    }
+
+    /* Hero text */
+    .header-left-section h2 {
+        font-size: 32px;
+        text-align: center;
+    }
+
+    .header-left-section p {
+        font-size: 14px;
+        line-height: 1.8;
+        text-align: center;
+    }
+
+    /* Profile image */
+    .header-right-section img {
+        width: 100%;
+        max-width: 320px;
+        height: auto;
+        margin-left: 0;
+    }
+
+    /* Hero buttons */
+    .header-button-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .header-button1,
+    .header-button2 {
+        width: 80%;
+        max-width: 250px;
+        margin: 0 !important;
     }
 
 }
@@ -945,6 +1062,27 @@ header {
 .certificate-para-container p {
     font-family: var(--font-mono);
     color: var(--text-color);
+}
+
+.certificate-img-container {
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.certificate-img-container img {
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.certificate-img-container:hover img {
+    transform: scale(1.03);
+    opacity: 0.9;
+}
+
+/* Optional: make full-size image fit comfortably on desktop screens */
+#certificateModalImg {
+    max-height: 82vh;
+    width: auto;
+    object-fit: contain;
 }
 
 /* Certificate End */
