@@ -511,6 +511,8 @@ header {
 .statistics-container {
     width: 100%;
     height: max-content;
+    display: flex;
+    justify-content: center;
 }
 
 
@@ -566,6 +568,12 @@ header {
     .aboutme-text-right {
         width: 100%;
     }
+
+    .statistics-container {
+    display: flex;
+    justify-content: center;
+}
+
 
 }
 
@@ -868,11 +876,9 @@ header {
 /* education End */
 
 /* project Start */
-
 .project-container {
-    padding: 100px 10px;
-    width: 100%;
-    height: auto;
+    padding: 100px 10px;    
+    
 }
 
 .project-container h5 {
@@ -890,7 +896,6 @@ header {
 
 
 .project-content-container {
-    width: 100%;
     background-color: black;
     padding: 20px 90px;
 
@@ -1117,10 +1122,6 @@ header {
     color: var(--muted-color);
 }
 
-.contact-me-card-container {
-    width: 100%;
-    height: 100%;
-}
 
 .contact-me-content-container {
     padding: 20px;
